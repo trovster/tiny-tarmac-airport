@@ -8,15 +8,13 @@ The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) and [Tiny 
 
 Play it at https://tiny-tarmac-3.games.trovster.com
 
-## How to play
-
 Follow the arrow: white means something to pick up, yellow means somewhere to take it. Stop in the yellow ring. There are three kinds of job.
 
 - **Suitcases.** Five have fallen about the airport. Pick them up in any order, up to five at a time, and take them to the conveyor belt, which carries them up into the airliner.
 - **Air mail.** Stop behind the mail plane while five packages come down its ramp. Each has the number and colour of its terminal, and there are five terminals.
 - **Towing.** Stop in front of the plane in its hangar to hitch it up, then pull it to the end of the runway. It lets go there and takes off. It cuts the corners behind you, so leave room for the wings.
 
-A hard knock throws your top suitcase or package on to the road, or breaks the plane loose, and you have to go back for it. Whatever you flatten goes on the bill: a cone is £10, a sign £100, a lamppost £250 and a bent wing £500.
+A hard knock throws your top suitcase or package on to the road, or breaks the plane loose, and you have to go back for it. Whatever you flatten goes on the bill: a cone is £5, a sign £100, a lamppost £250 and a bent wing £500.
 
 There are three stars a shift: finish it, beat the bot's time, and lose nothing. There are five shifts, and finishing one opens the next.
 
@@ -27,6 +25,8 @@ There are three stars a shift: finish it, beat the bot's time, and lose nothing.
 | Wing It | A tow, air mail and another tow, at sunset |
 | Red Eye | Suitcases, a tow and air mail, at night |
 | Christmas | Presents, a tow, suitcases and another tow, in the snow |
+
+## Controls
 
 | | Keyboard | Touch |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ There are three stars a shift: finish it, beat the bot's time, and lose nothing.
 
 It plays on iPhones, iPads and desktops, and works offline once it has loaded.
 
-## Develop
+## Development
 
 ```bash
 npm install

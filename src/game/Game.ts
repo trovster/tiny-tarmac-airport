@@ -1,6 +1,6 @@
 import { Group, Mesh, MeshBasicMaterial, Scene, Vector3, WebGLRenderer } from 'three'
 import { boxSize, itemMesh, solid, TrafficModel, Truck, vehicleMood, wrapPackages } from '../models'
-import { AIRLINER, BAY, FREIGHTER, TERMINALS } from '../world/Airport'
+import { AIRLINER, BAY, FREIGHTER, KERB_HEIGHT, TERMINALS } from '../world/Airport'
 import { PlaneModel, PLANES } from '../world/Planes'
 import { dispose, Scenery } from '../world/Scenery'
 import { Batch, snow } from '../world/Shapes'
@@ -66,8 +66,8 @@ class Pointers {
     this.arrow.rotation.y = Math.atan2(dx, dz); this.arrow.scale.setScalar(1.05 + Math.sin(time * 6) * 0.06)
     this.marker.position.set(t.x, (pick ? 2.6 : 4.4) + Math.abs(Math.sin(time * 4)) * 0.9, t.z); this.marker.rotation.y = time * 2
     for (const [name, m] of Object.entries(this.rings)) {
-      m.visible = visible && !run.done && name === bay
-      m.position.set(t.x, 0.06, t.z); m.rotation.y = -time * (name === 'bay' ? 0.4 : 1); m.scale.setScalar(1 + Math.sin(time * 5) * 0.03)
+      m.visible = visible && !run.done && name === bay // over the pavement, as a bay is wider than the road
+      m.position.set(t.x, KERB_HEIGHT + 0.04, t.z); m.rotation.y = -time * (name === 'bay' ? 0.4 : 1); m.scale.setScalar(1 + Math.sin(time * 5) * 0.03)
     }
     this.way.visible = visible && !run.done && t.kind === 'plane'
     this.way.position.set(t.x, 0.06, t.z); this.way.rotation.y = run.plane?.yaw ?? 0; this.way.scale.setScalar(1 + Math.sin(time * 5) * 0.06)

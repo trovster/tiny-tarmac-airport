@@ -24,7 +24,7 @@ export const starsFor = (def: ShiftDef, time: number, lost: number) => [true, ti
 
 /** What you pay for hitting, how much (£), and why. */
 export const BILLS: Record<Bill, { cost: number; why: string }> = {
-  cone: { cost: 10, why: 'That was a cone' },
+  cone: { cost: 5, why: 'That was a cone' },
   sign: { cost: 100, why: 'That was a sign' },
   lamp: { cost: 250, why: 'Bill from the airport' },
   wing: { cost: 500, why: 'You owe the pilot' },

@@ -192,8 +192,8 @@ test('tow: throwing the truck about never puts the plane or the truck through a 
     }
   }
 })
-test('bills: a cone is £10 and a sign £100, and neither costs you what you carry; a lamppost is £250 and does', () => {
-  for (const [kind, cost, lost] of [['cone', 10, 0], ['sign', 100, 0], ['lamp', 250, 1]]) {
+test('bills: a cone is £5 and a sign £100, and neither costs you what you carry; a lamppost is £250 and does', () => {
+  for (const [kind, cost, lost] of [['cone', 5, 0], ['sign', 100, 0], ['lamp', 250, 1]]) {
     const s = shift(['bags']); place(s, s.target)
     const t = s.airport.things.find(t => t.kind === kind && A.DIRS.some(([x, z]) => A.room({ x: t.x - x * 7, z: t.z - z * 7 }, t) > 0.8)), [x, z] = A.DIRS.find(([x, z]) => A.room({ x: t.x - x * 7, z: t.z - z * 7 }, t) > 0.8)
     s.airport.things.splice(0, Infinity, t) // on its own

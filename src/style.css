@@ -82,7 +82,7 @@ body:not([data-screen=title]) .title { opacity: 0; visibility: hidden; }
 .lockup { width: min(46vw, 92vh, 760px); }
 .logo-art { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 10px 0 #0003); }
 .levels { display: flex; gap: clamp(8px, 1.2vw, 18px); }
-.level { position: relative; display: grid; gap: .15em; justify-items: start; min-width: clamp(130px, 14.4vw, 226px); padding: .75em 1.1em .8em 1.35em; background: var(--ink); border: 0; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); font-size: clamp(12px, 1.25vw, 18px); text-align: left; transition: translate .15s, background .15s, color .15s; }
+.level { position: relative; display: grid; gap: .15em; justify-items: start; min-width: clamp(157px, 16.4vw, 236px); padding: .75em 1.1em .8em 1.35em; background: var(--ink); border: 0; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); font-size: clamp(12px, 1.25vw, 18px); text-align: left; transition: translate .15s, background .15s, color .15s; }
 .level b { font-size: 1.75em; line-height: 1; }
 .level small { font-size: 1em; opacity: .85; white-space: nowrap; }
 .level::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: #e8c25a; }
