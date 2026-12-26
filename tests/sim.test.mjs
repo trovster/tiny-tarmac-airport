@@ -83,6 +83,11 @@ test('truck: steering right turns to the driver\'s right', () => {
   const v = truck(0, 5); drive(v, 1, { steer: 1 }) // heading south, so right is west
   assert(v.position.x < -0.5, String(v.position.x))
 })
+test('truck: bumps into round things with its nose, not only with its tail', () => {
+  const v = truck(), wall = { x0: 0, z0: 14, x1: 0, z1: 14, r: 3 }; let hit = 0
+  for (let t = 0; t < 4; t += DT) { v.step(DT, { ...idle, throttle: 1 }, { ...open, wallsNear: () => [wall] }); hit = Math.max(hit, v.events.wall) }
+  assert(hit > 2); assert(v.position.z < 14 - 3 - 3.4, `the nose is ${(v.position.z + 3.75 - 11).toFixed(1)} m inside it`)
+})
 test('truck: a full load leans further, and neither ever topples', () => {
   const peak = n => { const v = truck(n, 10); let most = 0; drive(v, 4, flick, open, v => { most = Math.max(most, Math.abs(v.lean)); assert(v.up.y > 0.9) }); return most }
   const empty = peak(0), full = peak(5)

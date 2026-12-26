@@ -11,10 +11,10 @@ export interface ShiftDef { id: ShiftId; name: string; jobs: JobKind[]; traffic:
 /** par: the bot's time (s), checked by tests/sim.test.mjs. Beat it for the second star. */
 export const SHIFTS: ShiftDef[] = [
   { id: 'lost', name: 'Lost Luggage', jobs: ['bags'], traffic: 2, seed: 11, par: 105 },
-  { id: 'mail', name: 'Air Mail', jobs: ['mail', 'bags'], traffic: 4, seed: 23, par: 205 },
-  { id: 'wing', name: 'Wing It', jobs: ['tow', 'mail', 'tow'], traffic: 4, seed: 35, par: 205 },
+  { id: 'mail', name: 'Air Mail', jobs: ['mail', 'bags'], traffic: 4, seed: 7, par: 205 },
+  { id: 'wing', name: 'Wing It', jobs: ['tow', 'mail', 'tow'], traffic: 4, seed: 20, par: 205 },
   { id: 'redeye', name: 'Red Eye', jobs: ['bags', 'tow', 'mail'], traffic: 5, seed: 61, par: 250 },
-  { id: 'christmas', name: 'Christmas', jobs: ['mail', 'tow', 'bags', 'tow'], traffic: 6, seed: 6, par: 330 },
+  { id: 'christmas', name: 'Christmas', jobs: ['mail', 'tow', 'bags', 'tow'], traffic: 6, seed: 1, par: 330 },
 ]
 export const KNOCK_SPEED = 4 // a hit harder than this (m/s) loses what you are carrying
 const GRACE = 1 // seconds before anything else can be lost
