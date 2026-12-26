@@ -4,9 +4,9 @@
 
 > **Chaos at the airport.**
 
-The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) and [Tiny Tarmac 2](https://github.com/trovster/tiny-tarmac-2) has a new job. The airport has lost its luggage, the mail is late and there are small planes waiting for a tow. Between you and them are buses, tankers, a baggage train and a great many cones.
+[![Play Tiny Tarmac 3](play-the-game.svg)](https://tiny-tarmac-3.games.trovster.com)
 
-Play it at https://tiny-tarmac-3.games.trovster.com
+The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) and [Tiny Tarmac 2](https://github.com/trovster/tiny-tarmac-2) has a new job. The airport has lost its luggage, the mail is late and there are small planes waiting for a tow. Between you and them are buses, tankers, a baggage train and a great many cones.
 
 Follow the arrow: white means something to pick up, yellow means somewhere to take it. Stop in the yellow ring. There are three kinds of job.
 
