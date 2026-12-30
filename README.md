@@ -6,7 +6,7 @@
 
 [![Play Tiny Tarmac: At the Airport](play-the-game.svg)](https://tiny-tarmac-airport.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac-airport/)
+[Find out more](https://games.trovster.com/tiny-tarmac/airport/)
 
 The truck from [Tiny Tarmac](https://github.com/trovster/tiny-tarmac) and [Tiny Tarmac 2](https://github.com/trovster/tiny-tarmac-2) has a new job. The airport has lost its luggage, the mail is late and there are small planes waiting for a tow. Between you and them are buses, tankers, a baggage train and a great many cones.
 
