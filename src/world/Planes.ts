@@ -1,4 +1,4 @@
-import { BoxGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial } from 'three'
+import { BoxGeometry, BufferAttribute, BufferGeometry, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial } from 'three'
 import type { Plane } from '../game/Tow'
 import { CREAM, DARK, GLASS, solid, STEEL } from '../models'
 import { AIRLINER, FREIGHTER } from './Airport'
@@ -17,6 +17,18 @@ const slab = (b: Batch, colour: Colour, corners: XZ[], h: number, place: Place =
 const fin = (b: Batch, colour: Colour, corners: XZ[], thick: number, place: Place = {}) => slab(b, colour, corners.map(([x, y]): XZ => [x, -y]), thick, { ...place, z: (place.z ?? 0) - thick / 2, rx: Math.PI / 2 })
 /** A tube along x, from `x` on. */
 const tube = (b: Batch, colour: Colour, r: number, l: number, place: Place, end = r, sides = 16) => b.cylinder(colour, r, l, { rz: -Math.PI / 2, ...place }, sides, end)
+/** Panes of glass round a nose that points along +z until it's turned: a ball of radius `r`, `long` times as long as it's wide. */
+const windscreen = (b: Batch, r: number, long: number, place: Place) => {
+  const at = (deg: number, along: number) => { const a = deg * Math.PI / 180, w = r * 1.03 * Math.sqrt(1 - along * along); return [Math.sin(a) * w, Math.cos(a) * w, r * long * along * 1.03] }
+  for (const [from, to, back, front] of [[3, 29, 0.42, 0.72], [33, 62, 0.34, 0.66]]) for (const s of [-1, 1]) {
+    const pos: number[] = [], n = 3
+    for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) {
+      const [p, q] = [i, i + 1].map(j => s * (from + (to - from) * j / n)), [u, v] = [k, k + 1].map(j => back + (front - back) * j / n), c = [at(p, u), at(p, v), at(q, v), at(q, u)]
+      for (const j of s > 0 ? [0, 1, 2, 0, 2, 3] : [2, 1, 0, 3, 2, 0]) pos.push(...c[j])
+    }
+    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); b.add(g, GLASS, place)
+  }
+}
 
 /** The airliner on its stand, with its hold open, and the conveyor up to it. */
 export function airliner(solid: Grid, glass: Grid) {
@@ -26,7 +38,7 @@ export function airliner(solid: Grid, glass: Grid) {
   tube(b, WHITE, R, 21.4, { x: -13.4, y }); tube(b, WHITE, R, 9.4, { x: 7.9, y, rz: -Math.PI / 2 + 0.07 }, 0.55)
   tube(b, TEAL, R + 0.03, 2.4, { x: 5.6, y }); tube(b, shade(TEAL, 1.25), R + 0.03, 0.7, { x: 4.6, y }); tube(b, TEAL, R + 0.04, 6.4, { x: 7.95, y, rz: -Math.PI / 2 + 0.07 }, 1.16)
   tube(b, shade(WHITE, 0.72), R * 0.97, 19, { x: -12, y: y - 0.22 })
-  g.box(GLASS, 1.5, 0.5, 2.5, { x: -15.4, y: y + 0.72, rz: 0.55 }).box(GLASS, 1.2, 0.5, 3.3, { x: -14.7, y: y + 0.5, rz: 0.5 })
+  windscreen(g, R, 1.95, { x: -13.2, y, ry: -Math.PI / 2 })
   for (let i = 0; i < 22; i++) for (const s of [-1, 1]) if (s < 0 || Math.abs(-12 + i * 0.86 - (door.x - x)) > 1.2) g.box(0x3d5566, 0.42, 0.55, 0.12, { x: -12 + i * 0.86, y: y + 0.45, z: s * (R - 0.06), rx: s * -0.2 })
   for (const s of [-1, 1]) {
     slab(b, shade(WHITE, 0.9), [[-6.6, s * 1.6], [-0.9, s * 14.7], [0.9, s * 14.7], [1.6, s * 5], [2.6, s * 1.6]], 0.34, { y: 2.2 })
@@ -68,7 +80,7 @@ export function freighter(solid: Grid, glass: Grid) {
   tube(b, NAVY, R, 21.2, { x: -10.4, y }); tube(b, SAND, R + 0.03, 1.5, { x: 5.4, y }); tube(b, shade(SAND, 1.12), R + 0.03, 0.5, { x: 7.4, y })
   tube(b, 0xd8dce4, R * 0.97, 20, { x: -9.8, y: y - 0.24 })
   tube(b, NAVY, 0.9, 6.4, { x: -16.2, y: 5.25, rz: -Math.PI / 2 - 0.05 }, R * 0.72, 12) // the tail boom, over the ramp
-  g.box(GLASS, 1.2, 0.5, 3.2, { x: 12, y: y + 1, rz: -0.75 }).box(GLASS, 1, 0.45, 4, { x: 11.2, y: y + 0.75, rz: -0.7 })
+  windscreen(g, R, 1.12, { x: 10.6, y, ry: Math.PI / 2 })
   slab(b, shade(NAVY, 1.18), [[2.9, -14.2], [3.4, -5], [3.4, 5], [2.9, 14.2], [0.5, 14.2], [-0.9, 5], [-0.9, -5], [0.5, -14.2]], 0.42, { y: 5.5 })
   slab(b, shade(NAVY, 0.9), [[0.9, -13.6], [0.1, -5.2], [-0.5, -5.2], [0.5, -13.6]], 0.05, { y: 5.93 }); slab(b, shade(NAVY, 0.9), [[0.9, 13.6], [0.1, 5.2], [-0.5, 5.2], [0.5, 13.6]], 0.05, { y: 5.93 })
   for (const s of [-1, 1]) {
